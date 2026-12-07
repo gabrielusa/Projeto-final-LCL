@@ -1,0 +1,9 @@
+
+State Machine - |projetoFinal|exibicao
+Name exibicao.EX_PRONTO exibicao.EX_REBOBINA_FINAL exibicao.EX_AVANCA exibicao.EX_GAP exibicao.EX_LUZ exibicao.EX_REBOBINA 
+exibicao.EX_REBOBINA 0 0 0 0 0 0 
+exibicao.EX_LUZ 0 0 0 0 1 1 
+exibicao.EX_GAP 0 0 0 1 0 1 
+exibicao.EX_AVANCA 0 0 1 0 0 1 
+exibicao.EX_REBOBINA_FINAL 0 1 0 0 0 1 
+exibicao.EX_PRONTO 1 0 0 0 0 1 

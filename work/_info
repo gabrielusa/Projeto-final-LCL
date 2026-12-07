@@ -1,0 +1,249 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\user\Documents\GitHub\Projeto-final-LCL
+vfsm_genius
+Z1 DXx6 sv_std 3 std 0 22 F[19LRNL:5;XmIFh[XOPn1
+!i10b 1
+!s100 T]R;=Zi4X[^dG08B6F48<0
+IFbeR>6W7KY6JAoK]>QCeZ2
+V6;oV=b`DPCS2AhZPBJIAh0
+Z2 !s105 projetoFinal_sv_unit
+S1
+Z3 dC:\Users\user\Documents\GitHub\Projeto-final-LCL
+Z4 w1796593081
+Z5 8projetoFinal.sv
+Z6 FprojetoFinal.sv
+L0 227
+Z7 OV;L;10.1d;51
+r1
+!s85 0
+31
+Z8 !s108 1796593481.943000
+Z9 !s107 tb_projetoFinal.sv|projetoFinal.sv|
+Z10 !s90 -reportprogress|300|-sv|projetoFinal.sv|tb_projetoFinal.sv|
+!s101 -O0
+Z11 o-sv -O0
+vgenius_botoes
+R1
+!i10b 1
+Z12 !s100 @n1EL8?B9h1g94AEL<gOa1
+Z13 Iia^f1>hF@HKj3RF0ZV5GU2
+Z14 V2=7=M]E_]LiiLkMaGGVVX0
+R2
+S1
+R3
+R4
+R5
+R6
+L0 29
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_buzzer
+R1
+!i10b 1
+Z15 !s100 41mmI66`L[`a2Xag;Mi883
+Z16 I5Xgze5c@QVg2KHL3o]@0O0
+Z17 VKgfIY?Q<1QfkYdC0U5OE71
+R2
+S1
+R3
+R4
+R5
+R6
+Z18 L0 123
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_cronometro
+R1
+!i10b 1
+Z19 !s100 b=EehBXkJkeP_W=B3o;[T0
+Z20 I>HafEmPgdZQ<29;=^lRj12
+Z21 V6dOA>3[V1YGeLAJ8VbnE`3
+R2
+S1
+R3
+R4
+R5
+R6
+Z22 L0 162
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_decoder7
+R1
+!i10b 1
+Z23 !s100 ;NDRC@oKRJlROezNiE3I=2
+Z24 IQJ8d7OLcXjEK:gYT6n`m@1
+Z25 Va:[<h<Td3aE^VMGKiX2G`0
+R2
+S1
+R3
+R4
+R5
+R6
+Z26 L0 183
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_leds
+R1
+!i10b 1
+Z27 !s100 D2^4cGg[QlOLaV;_l<Z_b2
+Z28 IeE^dG63i>NOV<dQhDalWO2
+Z29 VP062[]HXnKX>dIh06=5iC3
+R2
+S1
+R3
+R4
+R5
+R6
+Z30 L0 113
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_lfsr
+R1
+!i10b 1
+Z31 !s100 2YiVN32Lkf<j;U5be_Cfc1
+Z32 ISaCUo=W>?XnGEKaaba@5C1
+Z33 V07_JEz:K_A3ZkzAcGY_R90
+R2
+S1
+R3
+R4
+R5
+R6
+L0 16
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_memoria
+R1
+!i10b 1
+Z34 !s100 VCeW@<FZ7KO<BR3aZz5fM3
+Z35 IiBc]N`fBPO1R:WnPZQzmg3
+Z36 V;L_5mY<NQO=]?JUYIV@233
+R2
+S1
+R3
+R4
+R5
+R6
+L0 77
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vgenius_pontuacao
+R1
+!i10b 1
+!s100 G6?<5F`M5NJ``^J4oCChG3
+I>fhV;L0AN3OG9DXjJC;XZ3
+Z37 VA?6b>]cZL5MDkz_ekTc5M1
+R2
+S1
+R3
+R4
+R5
+R6
+L0 203
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+vprojetoFinal
+R1
+!i10b 1
+!s100 9WPH;>2OhJXACB9mFn0zN0
+IOl`HhodkIHHLn]`mG7QM53
+Z38 VC@XYd_9DV4ffz;ZTgG2NH0
+R2
+S1
+R3
+R4
+R5
+R6
+L0 395
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+Z39 nprojeto@final
+vtb_projetoFinal
+R1
+!i10b 1
+!s100 6oR?hc?bfkQg:<U:J7a]B1
+IFOGGbT7O00SQ6@[m7QNX91
+VmVP:3aW<6oX3554gR^zn>1
+Z40 !s105 tb_projetoFinal_sv_unit
+S1
+R3
+w1796593225
+Z41 8tb_projetoFinal.sv
+Z42 Ftb_projetoFinal.sv
+L0 3
+R7
+r1
+!s85 0
+31
+R8
+R9
+R10
+!s101 -O0
+R11
+Z43 ntb_projeto@final

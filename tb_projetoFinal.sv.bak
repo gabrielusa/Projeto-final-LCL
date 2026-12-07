@@ -1,0 +1,79 @@
+`timescale 1ns/1ps
+// Teste funcional acelerado. Nao adicionar como top-level de sintese.
+module tb_projetoFinal;
+    logic CLOCK_50=0;
+    logic [17:0] SW=0;
+    logic [3:0] KEY=4'b1111;
+    wire [17:0] LEDR;
+    wire [8:0] LEDG;
+    wire [6:0] HEX0,HEX1,HEX2,HEX3,HEX4,HEX5,HEX6,HEX7;
+    // Compativel com a versao original (36) e a ajustada (32).
+    wire [35:0] GPIO_0;
+    projetoFinal #(.F_CLK(1000), .DEBOUNCE_CICLOS(3),
+        .LUZ_MS(30), .INTERVALO_MS(20), .BIP_MS(10), .F_TOM(100)) dut (.*);
+    always #10 CLOCK_50=~CLOCK_50;
+    task ciclos(input integer n);
+        repeat(n) @(negedge CLOCK_50);
+    endtask
+    task checar(input logic ok, input string descricao);
+        if(ok !== 1'b1) $fatal(1,"FALHOU: %s",descricao);
+        $display("PASSOU: %s",descricao);
+    endtask
+    task esperar_resposta;
+        wait(dut.verificar===1'b1); @(negedge CLOCK_50);
+    endtask
+    task apertar(input logic [1:0] cor);
+        KEY=~(4'b0001 << cor); ciclos(12);
+        KEY=4'b1111; ciclos(12);
+    endtask
+    task acertar;
+        esperar_resposta(); apertar(dut.cor_atual);
+    endtask
+    task errar;
+        esperar_resposta(); apertar(dut.cor_atual ^ 2'b01);
+    endtask
+    logic [5:0] tempo_salvo;
+    logic [6:0] indice_salvo;
+    integer fase_salva;
+    always @(negedge CLOCK_50) begin
+        if(dut.ligado===1'b1 && LEDR[7:4] !== GPIO_0[3:0])
+            $fatal(1,"LEDs internos e externos divergentes");
+    end
+    initial begin
+        ciclos(10);
+        checar(LEDR==0 && LEDG==0 && HEX0==7'h7f && HEX7==7'h7f,"Desligado");
+        SW[2]=1; ciclos(10);
+        checar(dut.timer.q==60 && dut.p1==0 && dut.p2==0,"Inicializacao");
+        SW[0]=1;
+        wait(LEDR[7:4]!=0); @(negedge CLOCK_50);
+        checar(LEDG[0] && !LEDG[1],"Vez jogador 1 e apresentacao");
+        SW[0]=0; ciclos(5);
+        tempo_salvo=dut.timer.q; indice_salvo=dut.indice; fase_salva=dut.fase;
+        ciclos(1200);
+        checar(dut.timer.q==tempo_salvo && dut.indice==indice_salvo && dut.fase==fase_salva,"Pausa preserva progresso");
+        SW[0]=1;
+        acertar();
+        checar(dut.p1==1,"Primeiro ponto");
+        acertar(); acertar();
+        checar(dut.p1==2,"Sequencia de duas cores");
+        errar();
+        wait(LEDG[1]===1'b1); @(negedge CLOCK_50);
+        checar(dut.recorde==2 && dut.p2==0 && dut.timer.q==60,"Troca de jogador e recorde");
+        errar();
+        wait(LEDR[0]===1'b1); @(negedge CLOCK_50);
+        checar(!LEDR[1] && dut.p1==2 && dut.p2==0,"Vitoria jogador 1");
+        SW[0]=0; SW[1]=1; ciclos(10); SW[1]=0; ciclos(10);
+        checar(dut.p1==0 && dut.p2==0 && dut.recorde==2 && dut.timer.q==60,"Reset preserva recorde");
+        SW[0]=1;
+        wait(LEDG[1]===1'b1); @(negedge CLOCK_50);
+        checar(dut.p1==0 && dut.timer.q==60,"Fim por tempo e reinicio J2");
+        errar(); wait(dut.estado==4'd12); @(negedge CLOCK_50);
+        checar(LEDR[1:0]==0,"Empate");
+        SW[2]=0; ciclos(10);
+        checar(dut.recorde==0 && LEDR==0 && LEDG==0 && HEX7==7'h7f,"Desligar apaga recorde");
+        $display("TODOS OS TESTES PASSARAM"); $finish;
+    end
+    initial begin
+        #10000000; $fatal(1,"Tempo limite da simulacao atingido");
+    end
+endmodule
